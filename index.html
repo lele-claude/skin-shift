@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Skin Shift: a night shift horror game</title>
+<meta name="description" content="Free PS1-style horror game for browser and VR. Work the night shift, check every customer, and purge the ones that are not human.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Skin Shift"><meta property="og:description" content="Serve the customers. Purge the ones that only look like customers."><meta property="og:image" content="img/monster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e2412e'/><path d='M3 5h3v3H3zM10 5h3v3h-3zM3 11h10v2H3z' fill='%23120606'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="hero">
+  <img src="img/monster.jpg" alt="A customer at the burger counter turning into a monster with a round mouth full of teeth">
+  <div class="in"><h1>Skin Shift</h1><p>Serve the customers. Purge the ones that only look like customers.</p>
+  <p class="btns"><a class="go" href="play/">Play free in your browser</a><a href="#vr">Play in VR</a></p>
+  <p class="small">Horror game with jump scares, loud sounds and gore. The gore can be turned down.</p></div>
+</header>
+
+<main>
+<section class="spot"><div class="in">
+  <h2>One of these is not human</h2>
+  <p>They all put their hands up when you ask. Pick the one you would purge.</p>
+  <div class="three" id="line">
+    <button type="button" data-t="0"><img src="img/c1.jpg" alt="Customer A holding both hands up"><span>Customer A</span></button>
+    <button type="button" data-t="1"><img src="img/c2.jpg" alt="Customer B holding both hands up"><span>Customer B</span></button>
+    <button type="button" data-t="0"><img src="img/c3.jpg" alt="Customer C holding both hands up"><span>Customer C</span></button>
+  </div>
+  <p id="say" role="status">Look closely before you decide. In the game you get about a minute.</p>
+</div></section>
+
+<section class="stores"><div class="in"><h2>Pick where you work</h2></div>
+  <div class="shelf">
+    <figure><img src="img/food.jpg" alt="Behind the counter at Grin Burger" loading="lazy"><figcaption><b>Grin Burger</b> Fast food. Grill burgers and drop fries while they wait.</figcaption></figure>
+    <figure><img src="img/gas.jpg" alt="Behind the counter at Last Stop Fuel" loading="lazy"><figcaption><b>Last Stop Fuel</b> Gas station. The cold drinks are on their side of the counter.</figcaption></figure>
+    <figure><img src="img/cloth.jpg" alt="Behind the counter at Second Skin" loading="lazy"><figcaption><b>Second Skin</b> Clothing store. The mannequins move when you look away.</figcaption></figure>
+  </div>
+</section>
+
+<section class="modes"><div class="in two">
+  <div><h2>Regular</h2><p>Work alone or with friends. Fill the orders, check every customer's eyes, fingers, body, arms and legs, and last until 6 AM. Serve a monster and it takes your skin.</p></div>
+  <div class="bad"><h2>Not yourself</h2><p>One of your friends walks in as a customer. They look almost right. They order, they wait, they talk to you. Then they kill you.</p></div>
+</div></section>
+
+<section class="vr" id="vr"><img src="img/vr.jpg" alt="The view in VR: a customer with raised hands and the purge gun in your right hand" loading="lazy"><div class="in">
+  <h2>Now in VR</h2><p>Lean over the counter and count their fingers yourself. It runs in the headset's own browser, with nothing to install.</p>
+  <ol><li>Open this page in the browser on your headset, such as a Meta Quest.</li><li>Choose Play, then <b>Enter VR</b>.</li><li>Point at the shift board and pull the trigger.</li></ol>
+  <p class="btns"><a class="go" href="play/">Open the game</a></p>
+  <p class="small">VR, computer and phone players can share a room.</p></div>
+</section>
+
+<section class="lab"><img src="img/lab.jpg" alt="The laboratory lobby with a staff computer, shift board and wardrobe" loading="lazy"><div class="in">
+  <h2>Meet in the lab</h2><p>Every shift starts in a laboratory. Pick your uniform colour, hat and voice chat there. To play with friends, copy the invite link from the staff computer and send it to them. Up to 8 people fit in a room.</p>
+  <p class="small">Rooms are hidden unless you switch on public rooms. Players connect directly to each other, so only share your link with people you trust.</p></div>
+</section>
+
+<section class="keys"><div class="in"><h2>Controls</h2>
+  <div class="scroll"><table><thead><tr><th>Action</th><th>Keyboard</th><th>VR</th></tr></thead><tbody>
+  <tr><td>Move and turn</td><td>WASD and mouse</td><td>Left stick, right stick</td></tr><tr><td>Use, serve, pick up</td><td>E or click</td><td>Trigger</td></tr><tr><td>Look closely</td><td>Hold right mouse</td><td>Lean in</td></tr><tr><td>Ask to see hands</td><td>Q</td><td>A</td></tr><tr><td>Purge</td><td>Hold F</td><td>Hold right grip</td></tr><tr><td>Push to talk</td><td>Hold V</td><td>Hold left grip</td></tr><tr><td>Menu</td><td>Esc</td><td>B</td></tr></tbody></table></div>
+  <p>On a phone, use the buttons on the screen.</p>
+</div></section>
+</main>
+<footer><div class="in"><p class="btns"><a class="go" href="play/">Clock in</a><a id="src" href="https://github.com/" hidden>Code on GitHub</a></p><p class="small">Built with Three.js and PeerJS.</p></div></footer>
+<script>
+{
+  const say = document.getElementById('say'), line = document.getElementById('line');
+  line.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of line.children) x.className = ''; if (b.dataset.t === '1') { b.className = 'hit'; say.textContent = 'Correct. Count again: six fingers on each hand.'; } else { b.className = 'miss'; say.textContent = 'That was a real person. Three of those and you are fired.'; } });
+  const h = location.hostname.match(/^(.+)\.github\.io$/), repo = location.pathname.split('/')[1], a = document.getElementById('src');
+  if (h && repo) { a.href = 'https://github.com/' + h[1] + '/' + repo; a.hidden = false; }
+}
+</script>
+</body></html>

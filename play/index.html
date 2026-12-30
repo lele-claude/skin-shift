@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Skin Shift</title>
+<meta name="claude:search" content="A first-person PS1-style horror game played in the browser. You work the night shift at a fast food place, gas station or clothing store and serve customers, some of whom are monsters with mistakes in their eyes, fingers, body, arms or legs. Has a laboratory lobby, hats, uniform colours, voice chat, rooms for friends, and a second mode called Not yourself where one player is the imposter customer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="rip"></canvas>
+<div id="hud" hidden>
+  <div id="tickets"></div>
+  <div id="clock"><b id="time">12:00 AM</b><span id="store"></span></div>
+  <div id="stats"><b id="cash">$0</b><span id="strikes"></span><span id="extra"></span></div>
+  <div id="dot"></div>
+  <div id="prompt"></div>
+  <div id="bar"><i></i></div>
+  <div id="sub"></div>
+  <div id="carry"></div>
+  <div id="keys"></div>
+  <div id="note"></div>
+</div>
+<div id="talk" hidden>On air</div>
+<div id="toast" role="status"></div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tUse">Use</button><button id="tLook">Inspect</button><button id="tHands">Hands</button><button id="tPurge">Purge</button><button id="tTalk">Talk</button><button id="tMenu" aria-label="Menu">Menu</button>
+</div>
+<section id="panel" hidden></section>
+<section id="title">
+  <div class="logo"><h1>Skin Shift</h1><p>Serve the customers. Purge the ones that only look like customers.</p></div>
+  <div class="row"><button id="enter" disabled>Loading</button><button id="entervr" hidden>Enter VR</button></div>
+  <p class="warn">Horror game: jump scares, loud sounds and cartoon-grade gore. You can turn the gore down on the staff computer.</p>
+</section>
+<script type="module" src="js/main.js"></script>
+</body></html>
