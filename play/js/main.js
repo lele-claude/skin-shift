@@ -129,9 +129,18 @@ const cv = renderer.domElement; document.body.prepend(cv); const locked = () => 
 let noLockBefore = false; function lock() { if (vr.on || noLock || !entered || open) return; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'InvalidStateError' && !locked() && e.name === 'SecurityError') { noLock = true; } }); } catch { noLock = true; } }
 function unlock() { unlockKeys(); if (locked()) document.exitPointerLock(); } function unlockKeys() { for (const k in keys) keys[k] = false; }
 document.addEventListener('pointerlockerror', () => { if (++lockFail > 2) { noLock = true; toast('Drag with the mouse to look around.'); } }); let lockFail = 0;
-document.addEventListener('pointerlockchange', () => { if (locked()) lockFail = 0; else if (vr.on) { } else if (entered && !open && !noLock && !P.dead) { unlockKeys(); show('pause', app); } });
+document.addEventListener('pointerlockchange', () => { spike = null; lockedAt = performance.now(); if (locked()) lockFail = 0; else if (vr.on) { } else if (entered && !open && !noLock && !P.dead) { unlockKeys(); show('pause', app); } });
 const look = (dx, dy) => { if (death || open) return; const k = .0024 * me.sens * (P.zoom > .5 ? .42 : 1); P.yaw = wrap(P.yaw - dx * k); P.pitch = clamp(P.pitch - dy * k, -1.35, 1.35); };
-document.addEventListener('mousemove', e => { if (locked()) look(e.movementX, e.movementY); else if (noLock && !touch && e.buttons & 1 && e.target === cv) look(e.movementX * 1.6, e.movementY * 1.6); });
+// Browsers sometimes report one huge false jump during fast mouse movement. Hold back any sudden spike
+// until the next move: a real flick carries on the same way, a false jump does not and is dropped.
+let spike = null, avgMove = 0, lastMove = 0, lockedAt = 0;
+function mouseLook(dx, dy, now = performance.now()) {
+  const size = Math.hypot(dx, dy), turn = (x, y, n) => { const k = Math.min(1, 300 / (n || 1)); look(x * k, y * k); avgMove = avgMove * .6 + Math.min(n, 300) * .4; };
+  if (!size || now - lockedAt < 60) return; if (now - lastMove > 120) avgMove = 0; lastMove = now;
+  if (spike) { const s = spike; spike = null; if (now - s.t < 80 && size > s.n * .35 && dx * s.x + dy * s.y > 0) turn(s.x, s.y, s.n); }
+  if (size > 150 && size > avgMove * 3 + 60) spike = { x: dx, y: dy, n: size, t: now }; else turn(dx, dy, size);
+}
+document.addEventListener('mousemove', e => { if (locked()) mouseLook(e.movementX, e.movementY); else if (noLock && !touch && e.buttons & 1 && e.target === cv) mouseLook(e.movementX * 1.6, e.movementY * 1.6); });
 let downAt = 0; cv.addEventListener('mousedown', e => { if (!entered || touch) return; if (!locked() && !noLock) { lock(); return; } if (e.button === 2) keys.look = true; if (e.button === 0) { downAt = performance.now(); if (locked()) { if (app.G) keys.purge = true; else use(); } } }); addEventListener('mouseup', e => { if (e.button === 0) keys.purge = false; if (e.button === 2) keys.look = false; }); addEventListener('contextmenu', e => e.preventDefault()); cv.addEventListener('click', () => { if (noLock && !touch && performance.now() - downAt < 200) use(); });
 const KM = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', ShiftLeft: 'run', ShiftRight: 'run', KeyF: 'purge', KeyV: 'talk', KeyC: 'look' };
 addEventListener('keydown', e => { if (/INPUT/.test(e.target.tagName) && e.target.type === 'text') { if (e.key === 'Escape') e.target.blur(); return; } if (!entered) return; if (e.code === 'KeyV') { voice.ptt = true; } if (e.code === 'Escape' && open && open !== 'result') { app.closePanel(); return; } if (open) return; if (e.code === 'Escape' && noLock) { show('pause', app); return; } const k = KM[e.code]; if (k) { keys[k] = true; e.preventDefault(); } if (e.repeat) return; if (e.code === 'KeyE') use(); if (e.code === 'KeyQ') hands(); });
